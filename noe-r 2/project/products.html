@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Collection · NOE·R</title>
+<meta name="description" content="NOE·R — Six considered formulas. Shop · Save · Repeat." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Italiana&family=Inter+Tight:wght@300;400;500;600&family=Permanent+Marker&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<script>
+  // Hydrate theme from localStorage so page loads in saved palette/type
+  try {
+    const saved = JSON.parse(localStorage.getItem('noer.tweaks.v3') || '{}');
+    const palettes = {
+      ink:     { bg: "#000000", bg2: "#0a0a0a", bg3: "#161616", ink: "#ffffff", ink2: "#e5e5e5", muted: "#8a8a8a", muted2: "#5c5c5c", line: "#2a2a2a" },
+      warm:    { bg: "#f6f4ef", bg2: "#efece5", bg3: "#e6e2d8", ink: "#0d0d0c", ink2: "#2a2826", muted: "#74716a", muted2: "#a8a49a", line: "#d9d4c7" },
+      gallery: { bg: "#ffffff", bg2: "#f4f4f4", bg3: "#ececec", ink: "#000000", ink2: "#222222", muted: "#7a7a7a", muted2: "#b3b3b3", line: "#e2e2e2" },
+      stone:   { bg: "#f2f0ee", bg2: "#e6e3df", bg3: "#d8d4cc", ink: "#111110", ink2: "#3a3936", muted: "#7a7670", muted2: "#aaa69e", line: "#d2cdc3" },
+    };
+    const types = {
+      montserrat:{ serif: '"Montserrat", system-ui, sans-serif', sans: '"Montserrat", system-ui, sans-serif', italic: false },
+      cormorant: { serif: '"Cormorant Garamond", "Times New Roman", serif', sans: '"Manrope", system-ui, sans-serif', italic: true },
+      playfair:  { serif: '"Playfair Display", "Times New Roman", serif', sans: '"Inter Tight", system-ui, sans-serif', italic: true },
+      italiana:  { serif: '"Italiana", "Times New Roman", serif', sans: '"Manrope", system-ui, sans-serif', italic: true },
+      times:     { serif: '"Times New Roman", serif', sans: '"Helvetica Neue", Helvetica, Arial, sans-serif', italic: true },
+    };
+    const p = palettes[saved.palette] || palettes.ink;
+    const t = types[saved.typePair] || types.montserrat;
+    const r = document.documentElement.style;
+    r.setProperty('--bg', p.bg); r.setProperty('--bg-2', p.bg2); r.setProperty('--bg-3', p.bg3);
+    r.setProperty('--ink', p.ink); r.setProperty('--ink-2', p.ink2);
+    r.setProperty('--muted', p.muted); r.setProperty('--muted-2', p.muted2);
+    r.setProperty('--line', p.line);
+    r.setProperty('--serif', t.serif); r.setProperty('--sans', t.sans);
+    document.documentElement.classList.toggle('serif-italic', !!t.italic);
+    window.__noerTweaks = saved;
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>
+  window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "palette": "ink",
+    "typePair": "montserrat",
+    "customCursor": true,
+    "magnetic": true
+  }/*EDITMODE-END*/;
+  // Merge over with any saved-in-session tweaks
+  try {
+    const saved = JSON.parse(localStorage.getItem('noer.tweaks.v3') || '{}');
+    Object.assign(window.TWEAK_DEFAULTS, saved);
+  } catch (e) {}
+</script>
+
+<script type="text/babel" src="src/tweaks-panel.jsx"></script>
+<script type="text/babel" src="src/shared.jsx"></script>
+<script type="text/babel" src="src/nav.jsx"></script>
+<script type="text/babel" src="src/tweaks-host.jsx"></script>
+<script type="text/babel" src="src/products.jsx"></script>
+
+<script type="text/babel">
+  // wait for component to be defined, then mount
+  const __mount = () => {
+    if (typeof ProductsApp === 'undefined') { setTimeout(__mount, 16); return; }
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<ProductsApp />);
+  };
+  __mount();
+</script>
+</body>
+</html>
